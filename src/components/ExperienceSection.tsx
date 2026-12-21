@@ -22,9 +22,9 @@ const experiences = [
 ];
 
 const ExperienceSection = () => (
-  <section id="experience" className="section-rule py-20 md:py-24">
+  <section id="experience" className="section-rule py-16 sm:py-20 md:py-24">
     <div className="container-editorial">
-      <Reveal className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-12">
+      <Reveal className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8 sm:mb-12">
         <h2 className="text-2xl font-semibold tracking-[-0.025em] text-foreground">
           Experience
         </h2>
@@ -34,10 +34,13 @@ const ExperienceSection = () => (
       <div className="divide-y divide-border/70 border-t border-b border-border/70">
         {experiences.map((exp, idx) => (
           <Reveal key={exp.role} delay={idx * 60}>
-            <div className="py-8 grid md:grid-cols-[180px_1fr] gap-3 md:gap-10">
-              <div className="font-mono text-xs text-muted-foreground pt-1">
+            <div className="py-6 sm:py-8 grid md:grid-cols-[160px_1fr] lg:grid-cols-[180px_1fr] gap-2.5 md:gap-8 lg:gap-10">
+              <div className="font-mono text-xs text-muted-foreground md:pt-1 flex md:block items-center gap-2">
                 <p>{exp.period}</p>
-                <p className="mt-1 opacity-75">{exp.location}</p>
+                <p className="md:mt-1 opacity-75">
+                  <span className="md:hidden">· </span>
+                  {exp.location}
+                </p>
               </div>
 
               <div>

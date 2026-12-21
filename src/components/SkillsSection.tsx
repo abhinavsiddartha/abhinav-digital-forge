@@ -28,9 +28,9 @@ const skillGroups = [
 ];
 
 const SkillsSection = () => (
-  <section id="skills" className="section-rule py-20 md:py-24">
+  <section id="skills" className="section-rule py-16 sm:py-20 md:py-24">
     <div className="container-editorial">
-      <Reveal className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-10">
+      <Reveal className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8 sm:mb-10">
         <h2 className="text-2xl font-semibold tracking-[-0.025em] text-foreground">
           Skills
         </h2>
@@ -40,7 +40,7 @@ const SkillsSection = () => (
       <div className="divide-y divide-border/70 border-t border-b border-border/70">
         {skillGroups.map((group, idx) => (
           <Reveal key={group.label} delay={idx * 35}>
-            <div className="py-4 sm:py-5 grid sm:grid-cols-[240px_1fr] gap-1.5 sm:gap-8 items-baseline hover:bg-card/40 transition-colors -mx-3 px-3 rounded-sm">
+            <div className="py-4 sm:py-5 grid sm:grid-cols-[200px_1fr] md:grid-cols-[220px_1fr] lg:grid-cols-[240px_1fr] gap-1 sm:gap-8 items-baseline hover:bg-card/40 transition-colors sm:-mx-3 sm:px-3 rounded-sm">
               <dt className="text-sm font-medium text-foreground">
                 {group.label}
               </dt>

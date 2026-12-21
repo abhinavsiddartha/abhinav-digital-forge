@@ -1,8 +1,8 @@
 const Footer = () => (
-  <footer className="border-t border-border/80 py-8">
+  <footer className="border-t border-border/80 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
     <div className="container-editorial flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted-foreground">
       <p>© {new Date().getFullYear()} Abhinav Siddartha Chamarty</p>
-      <div className="flex items-center gap-5 font-mono text-[11px]">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px]">
         <a
           href="/resume.pdf"
           download="Abhinav_Siddartha_Chamarty_Resume.pdf"

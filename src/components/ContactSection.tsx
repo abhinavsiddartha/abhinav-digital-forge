@@ -129,10 +129,10 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="section-rule py-20 md:py-24">
+    <section id="contact" className="section-rule py-16 sm:py-20 md:py-24">
       <div className="container-editorial">
-        <div className="grid md:grid-cols-[1fr_1.1fr] gap-12 md:gap-16 items-start">
-          <Reveal>
+        <div className="grid md:grid-cols-[1fr_1.1fr] gap-10 md:gap-10 lg:gap-16 items-start">
+          <Reveal className="min-w-0">
             <h2 className="text-2xl font-semibold tracking-[-0.025em] text-foreground mb-3">
               Contact
             </h2>
@@ -141,10 +141,10 @@ const ContactSection = () => {
             </p>
 
             <div className="space-y-3 text-sm">
-              <div className="flex items-center justify-between border-b border-border/60 pb-3">
+              <div className="flex items-center justify-between gap-3 border-b border-border/60 pb-3">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-foreground hover:opacity-80 transition-opacity"
+                  className="text-foreground hover:opacity-80 transition-opacity break-all sm:break-normal min-w-0"
                 >
                   {CONTACT_EMAIL}
                 </a>
@@ -152,7 +152,7 @@ const ContactSection = () => {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex items-center gap-1 py-1 px-1.5 font-mono text-[11px] text-muted-foreground hover:text-foreground transition-colors shrink-0"
                 >
                   {copiedEmail ? (
                     <>
@@ -217,7 +217,7 @@ const ContactSection = () => {
                       setForm({ ...form, name: e.target.value });
                       setErrors({ ...errors, name: "" });
                     }}
-                    className="w-full px-3.5 py-2.5 bg-card border border-border rounded-md text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/50 transition-colors"
+                    className="w-full px-3.5 py-2.5 bg-card border border-border rounded-md text-base sm:text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/50 transition-colors"
                   />
                   {errors.name && (
                     <p className="text-destructive text-xs mt-1">{errors.name}</p>
@@ -240,7 +240,7 @@ const ContactSection = () => {
                       setForm({ ...form, email: e.target.value });
                       setErrors({ ...errors, email: "" });
                     }}
-                    className="w-full px-3.5 py-2.5 bg-card border border-border rounded-md text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/50 transition-colors"
+                    className="w-full px-3.5 py-2.5 bg-card border border-border rounded-md text-base sm:text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/50 transition-colors"
                   />
                   {errors.email && (
                     <p className="text-destructive text-xs mt-1">{errors.email}</p>
@@ -264,7 +264,7 @@ const ContactSection = () => {
                     setForm({ ...form, message: e.target.value });
                     setErrors({ ...errors, message: "" });
                   }}
-                  className="w-full px-3.5 py-2.5 bg-card border border-border rounded-md text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/50 transition-colors resize-none"
+                  className="w-full px-3.5 py-2.5 bg-card border border-border rounded-md text-base sm:text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground/50 transition-colors resize-none"
                 />
                 {errors.message && (
                   <p className="text-destructive text-xs mt-1">{errors.message}</p>
@@ -275,7 +275,7 @@ const ContactSection = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-foreground text-background rounded-md text-sm font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-5 py-2.5 bg-foreground text-background rounded-md text-sm font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
                 >
                   {loading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   {loading ? "Sending..." : "Send message"}

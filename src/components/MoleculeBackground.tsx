@@ -25,6 +25,7 @@ const MoleculeBackground = () => {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let lastParticleWidth = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let animationId = 0;
     let particles: Particle[] = [];
@@ -53,15 +54,29 @@ const MoleculeBackground = () => {
     };
 
     const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const nextWidth = window.innerWidth;
+      const nextHeight = window.innerHeight;
+      const shouldRecreate =
+        particles.length === 0 || Math.abs(nextWidth - lastParticleWidth) > 60;
+
+      width = nextWidth;
+      height = nextHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      createParticles();
+
+      if (shouldRecreate) {
+        lastParticleWidth = width;
+        createParticles();
+      } else {
+        // Keep existing particles inside updated mobile viewport height smoothly
+        for (const p of particles) {
+          if (p.y > height) p.y = Math.random() * height;
+        }
+      }
     };
 
     const draw = (time: number) => {

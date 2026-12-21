@@ -140,9 +140,9 @@ const CertificationsSection = () => {
   };
 
   return (
-    <section id="certifications" className="section-rule py-20 md:py-24">
+    <section id="certifications" className="section-rule py-16 sm:py-20 md:py-24">
       <div className="container-editorial">
-        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <h2 className="text-2xl font-semibold tracking-[-0.025em] text-foreground">
               Certifications
@@ -152,7 +152,7 @@ const CertificationsSection = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 border-b border-border/60 sm:border-none pb-2 sm:pb-0">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border/60 sm:border-none pb-2 sm:pb-0">
             {filters.map((f) => (
               <button
                 key={f}
@@ -174,20 +174,20 @@ const CertificationsSection = () => {
           {shown.map((cert) => (
             <div
               key={cert.title}
-              className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 hover:bg-card/40 transition-colors -mx-3 px-3 rounded-sm"
+              className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-6 hover:bg-card/40 transition-colors sm:-mx-3 sm:px-3 rounded-sm"
             >
               <div className="min-w-0">
                 <h3 className="text-sm sm:text-[15px] font-medium text-foreground leading-snug">
                   {cert.title}
                 </h3>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-muted-foreground mt-0.5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground mt-1">
                   <span>{cert.issuer}</span>
                   {cert.credentialId && (
                     <button
                       type="button"
                       onClick={() => handleCopy(cert.credentialId!)}
                       title="Copy credential ID"
-                      className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground/75 hover:text-foreground transition-colors"
+                      className="inline-flex items-center gap-1 py-0.5 font-mono text-[11px] text-muted-foreground/75 hover:text-foreground transition-colors"
                     >
                       <span>· ID {cert.credentialId.slice(0, 10)}{cert.credentialId.length > 10 ? "…" : ""}</span>
                       {copiedId === cert.credentialId ? (
@@ -200,7 +200,7 @@ const CertificationsSection = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-5 shrink-0">
+              <div className="flex items-center justify-between sm:justify-end gap-4 sm:gap-5 shrink-0 pt-0.5 sm:pt-0">
                 <span className="font-mono text-[11px] text-muted-foreground/80">
                   {cert.issued}
                 </span>
@@ -210,12 +210,12 @@ const CertificationsSection = () => {
                     href={cert.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors w-[70px] justify-end"
+                    className="inline-flex items-center gap-1 text-xs text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors sm:w-[72px] justify-end py-0.5"
                   >
                     {cert.linkLabel} <ArrowUpRight className="w-3 h-3" />
                   </a>
                 ) : (
-                  <span className="font-mono text-[11px] text-muted-foreground/60 w-[70px] text-right">
+                  <span className="font-mono text-[11px] text-muted-foreground/60 sm:w-[72px] text-right">
                     Skill India
                   </span>
                 )}
@@ -225,11 +225,11 @@ const CertificationsSection = () => {
         </div>
 
         {canToggle && (
-          <div className="mt-5">
+          <div className="mt-4">
             <button
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[38px] text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               {expanded ? (
                 <>

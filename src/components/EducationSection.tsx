@@ -50,9 +50,9 @@ const recognition = [
 ];
 
 const EducationSection = () => (
-  <section id="education" className="section-rule py-20 md:py-24">
+  <section id="education" className="section-rule py-16 sm:py-20 md:py-24">
     <div className="container-editorial">
-      <div className="grid md:grid-cols-2 gap-14 md:gap-16">
+      <div className="grid md:grid-cols-2 gap-12 md:gap-10 lg:gap-16">
         {/* Left column: Education + Leadership */}
         <Reveal className="space-y-12">
           <div>
@@ -79,7 +79,7 @@ const EducationSection = () => (
             <div className="space-y-4">
               {leadership.map((l) => (
                 <div key={l.role} className="flex flex-col gap-0.5">
-                  <div className="flex items-baseline justify-between gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5 sm:gap-3">
                     <p className="text-sm font-medium text-foreground">{l.role}</p>
                     <span className="font-mono text-[11px] text-muted-foreground shrink-0">
                       {l.period}

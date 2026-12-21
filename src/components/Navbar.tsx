@@ -35,41 +35,53 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close mobile menu when resizing to tablet/desktop
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
-        scrolled
-          ? "bg-background/85 backdrop-blur-md border-b border-border/80"
+        scrolled || mobileOpen
+          ? "bg-background/90 backdrop-blur-md border-b border-border/80"
           : "bg-background/0 border-b border-transparent"
       }`}
     >
-      <div className="container-editorial h-16 flex items-center justify-between gap-4">
+      <div className="container-editorial h-16 flex items-center justify-between gap-3">
         <a
           href="#"
-          className="text-[15px] font-semibold tracking-tight text-foreground hover:opacity-80 transition-opacity"
+          onClick={() => setMobileOpen(false)}
+          className="text-[15px] font-semibold tracking-tight text-foreground hover:opacity-80 transition-opacity whitespace-nowrap shrink-0"
         >
           Abhinav Siddartha<span className="text-muted-foreground">.</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
+        <nav className="hidden md:flex items-center md:gap-5 lg:gap-7" aria-label="Primary">
           {navItems.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={`nav-item ${activeId === item.id ? "nav-item-active" : ""}`}
+              className={`nav-item whitespace-nowrap ${activeId === item.id ? "nav-item-active" : ""}`}
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 shrink-0">
           <ThemeToggle />
 
           <a
             href="/resume.pdf"
             download="Abhinav_Siddartha_Chamarty_Resume.pdf"
-            className="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground border border-border rounded-md px-3 py-1.5 hover:bg-secondary transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground border border-border rounded-md px-3 py-1.5 hover:bg-secondary transition-colors whitespace-nowrap"
           >
             Resume <ArrowDownToLine className="w-3.5 h-3.5 text-muted-foreground" />
           </a>
@@ -77,37 +89,44 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-1.5 text-foreground hover:text-muted-foreground transition-colors"
-            aria-label="Toggle navigation menu"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-md border border-border text-foreground hover:bg-secondary transition-colors"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md px-6 py-4 space-y-1">
-          {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={() => setMobileOpen(false)}
-              className={`block py-2 text-sm transition-colors ${
-                activeId === item.id ? "text-foreground font-medium" : "text-muted-foreground"
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
-          <a
-            href="/resume.pdf"
-            download="Abhinav_Siddartha_Chamarty_Resume.pdf"
-            onClick={() => setMobileOpen(false)}
-            className="mt-3 pt-3 border-t border-border flex items-center justify-between text-sm font-medium text-foreground"
-          >
-            <span>Download Resume</span>
-            <ArrowDownToLine className="w-4 h-4 text-muted-foreground" />
-          </a>
+        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md max-h-[calc(100dvh-4rem)] overflow-y-auto">
+          <div className="container-editorial py-3 space-y-0.5">
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center min-h-[44px] px-1 text-[15px] transition-colors ${
+                  activeId === item.id
+                    ? "text-foreground font-medium"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+            <div className="pt-2 mt-2 border-t border-border/70">
+              <a
+                href="/resume.pdf"
+                download="Abhinav_Siddartha_Chamarty_Resume.pdf"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-between min-h-[44px] px-1 text-[15px] font-medium text-foreground"
+              >
+                <span>Download Resume</span>
+                <ArrowDownToLine className="w-4 h-4 text-muted-foreground" />
+              </a>
+            </div>
+          </div>
         </div>
       )}
     </header>

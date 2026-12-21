@@ -74,9 +74,9 @@ const ProjectsSection = () => {
     active === "All" ? projects : projects.filter((p) => p.category === active);
 
   return (
-    <section id="projects" className="section-rule py-20 md:py-24">
+    <section id="projects" className="section-rule py-16 sm:py-20 md:py-24">
       <div className="container-editorial">
-        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <h2 className="text-2xl font-semibold tracking-[-0.025em] text-foreground">
               Projects
@@ -86,7 +86,7 @@ const ProjectsSection = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 border-b border-border/60 sm:border-none pb-2 sm:pb-0">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border/60 sm:border-none pb-2 sm:pb-0">
             {filters.map((filter) => (
               <button
                 key={filter}
@@ -106,19 +106,19 @@ const ProjectsSection = () => {
 
         <div className="grid md:grid-cols-2 border-t border-l border-border/70">
           {visible.map((p, idx) => (
-            <Reveal key={p.title} delay={idx * 40} className="border-r border-b border-border/70">
-              <article className="group h-full p-6 sm:p-7 flex flex-col hover:bg-card/60 transition-colors duration-200">
-                <div className="flex items-start justify-between gap-4 mb-2">
-                  <div>
+            <Reveal key={p.title} delay={idx * 40} className="border-r border-b border-border/70 min-w-0">
+              <article className="group h-full p-5 sm:p-6 lg:p-7 flex flex-col hover:bg-card/60 transition-colors duration-200 min-w-0">
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <div className="min-w-0">
                     <div className="flex items-baseline gap-2.5">
-                      <span className="font-mono text-[11px] text-muted-foreground/70">
+                      <span className="font-mono text-[11px] text-muted-foreground/70 shrink-0">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="text-lg font-medium tracking-tight text-foreground">
+                      <h3 className="text-base sm:text-lg font-medium tracking-tight text-foreground break-words">
                         {p.title}
                       </h3>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-0.5 pl-6">
+                    <p className="text-xs text-muted-foreground mt-0.5 sm:pl-6">
                       {p.tagline}
                     </p>
                   </div>
@@ -128,25 +128,25 @@ const ProjectsSection = () => {
                       href={p.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground shrink-0 pt-0.5 transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground shrink-0 py-0.5 transition-colors"
                     >
                       Live <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   ) : (
                     p.date && (
-                      <span className="font-mono text-[11px] text-muted-foreground/75 shrink-0 pt-1">
+                      <span className="font-mono text-[11px] text-muted-foreground/75 shrink-0 pt-0.5">
                         {p.date}
                       </span>
                     )
                   )}
                 </div>
 
-                <p className="text-sm text-muted-foreground leading-relaxed mt-3 mb-5 pl-6 flex-1">
+                <p className="text-sm text-muted-foreground leading-relaxed mt-3 mb-5 sm:pl-6 flex-1">
                   {p.desc}
                 </p>
 
-                <div className="pl-6 flex items-center justify-between gap-2 pt-3 border-t border-border/50">
-                  <p className="font-mono text-[11px] text-muted-foreground/85 leading-relaxed">
+                <div className="sm:pl-6 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border/50">
+                  <p className="font-mono text-[11px] text-muted-foreground/85 leading-relaxed break-words">
                     {p.stack}
                   </p>
                   {p.link && p.date && (
