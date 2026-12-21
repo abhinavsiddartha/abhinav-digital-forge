@@ -1,0 +1,15 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/((?!assets/|lovable-uploads/|resume\\.pdf|favicon\\.ico|robots\\.txt|placeholder\\.svg).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/resume.pdf",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "attachment; filename=\"Abhinav_Siddartha_Chamarty_Resume.pdf\"" }
+      ]
+    }
+  ]
+}
