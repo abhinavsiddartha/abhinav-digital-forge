@@ -1,63 +1,122 @@
-import { GraduationCap, MapPin, Calendar } from "lucide-react";
 import Reveal from "./Reveal";
 
 const education = [
   {
-    period: "2023 – 2027",
-    title: "B.Tech – Computer Science Engineering (Full Stack Development)",
-    institution: "Sir Padampat Singhania University",
-    score: "CGPA: 8.2",
-    location: "Udaipur, India",
-    current: true,
+    degree: "B.Tech in Computer Science Engineering (Full Stack Development)",
+    school: "Sir Padampat Singhania University · Udaipur",
+    meta: "2023 – 2027 · CGPA 8.2",
   },
   {
-    period: "2021 – 2023",
-    title: "Intermediate – MPC",
-    institution: "Railway Junior College",
-    score: "Percentage: 81.3%",
-    location: "Hyderabad, India",
-    current: false,
+    degree: "Intermediate (MPC)",
+    school: "Railway Junior College · Hyderabad",
+    meta: "2021 – 2023 · 81.3%",
+  },
+];
+
+const leadership = [
+  {
+    role: "Volunteer, National Service Scheme (NSS)",
+    period: "2023 – 2026",
+    note: "Social welfare initiatives and community service activities.",
+  },
+  {
+    role: "Volunteer & Delegate, SPIC MACAY",
+    period: "2024 – 2026",
+    note: "Promoting Indian classical arts and culture through conventions and outreach.",
+  },
+];
+
+const recognition = [
+  {
+    title: "ICMR–NIN INFUSE Summit 2025",
+    note: "Team Lead (Team NutriVerse) — selected among top 33 of 150+ teams showcasing NutriVikas.",
+  },
+  {
+    title: "NPTEL Entrepreneurship — Elite + Silver",
+    note: "77% consolidated score, 12-week IIT Madras course (Skill India).",
+  },
+  {
+    title: "UNO Global Change Initiative",
+    note: "Represented ReServe food redistribution app at university showcase.",
+  },
+  {
+    title: "Smart India Hackathon 2025 (SIH25128)",
+    note: "Qualified internal round.",
+  },
+  {
+    title: "SecurityBoat Community Quiz",
+    note: "Top position.",
   },
 ];
 
 const EducationSection = () => (
-  <section id="education" className="py-24 px-6">
-    <div className="max-w-4xl mx-auto">
-      <Reveal className="text-center mb-12">
-        <span className="section-badge">
-          <GraduationCap className="w-3.5 h-3.5" /> Academic Background
-        </span>
-        <h2 className="text-3xl md:text-4xl font-bold text-gradient">Education</h2>
-      </Reveal>
-
-      <div className="relative pl-8 sm:pl-10 border-l-2 border-primary/35 space-y-8">
-        {education.map((e, idx) => (
-          <Reveal key={e.period} delay={idx * 100}>
-            <div className="relative">
-              <div
-                className={`absolute -left-[2.55rem] sm:-left-[3.05rem] top-6 w-4 h-4 rounded-full border-4 border-background ${
-                  e.current ? "bg-accent shadow-lg shadow-accent/60" : "bg-primary"
-                }`}
-              />
-              <div className="section-card hover-glow">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 text-accent text-xs font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/25">
-                    <Calendar className="w-3 h-3" /> {e.period}
-                  </span>
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30">
-                    {e.score}
-                  </span>
+  <section id="education" className="section-rule py-20 md:py-24">
+    <div className="container-editorial">
+      <div className="grid md:grid-cols-2 gap-14 md:gap-16">
+        {/* Left column: Education + Leadership */}
+        <Reveal className="space-y-12">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-[-0.025em] text-foreground mb-7">
+              Education
+            </h2>
+            <div className="space-y-6">
+              {education.map((e) => (
+                <div key={e.degree} className="border-l border-border pl-5">
+                  <p className="font-mono text-[11px] text-muted-foreground mb-1">
+                    {e.meta}
+                  </p>
+                  <h3 className="text-sm sm:text-[15px] font-medium text-foreground leading-snug">
+                    {e.degree}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mt-0.5">{e.school}</p>
                 </div>
-
-                <h3 className="font-bold text-foreground text-lg sm:text-xl mb-1">{e.title}</h3>
-                <p className="text-foreground/80 font-medium text-sm sm:text-base">{e.institution}</p>
-                <p className="inline-flex items-center gap-1.5 text-muted-foreground text-xs sm:text-sm mt-2">
-                  <MapPin className="w-3.5 h-3.5 text-accent" /> {e.location}
-                </p>
-              </div>
+              ))}
             </div>
-          </Reveal>
-        ))}
+          </div>
+
+          <div>
+            <h3 className="section-label mb-5">Leadership &amp; Volunteering</h3>
+            <div className="space-y-4">
+              {leadership.map((l) => (
+                <div key={l.role} className="flex flex-col gap-0.5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="text-sm font-medium text-foreground">{l.role}</p>
+                    <span className="font-mono text-[11px] text-muted-foreground shrink-0">
+                      {l.period}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{l.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Right column: Achievements + Interests */}
+        <Reveal delay={60} className="space-y-12">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-[-0.025em] text-foreground mb-7">
+              Recognition
+            </h2>
+            <ul className="divide-y divide-border/60 border-t border-b border-border/60">
+              {recognition.map((item) => (
+                <li key={item.title} className="py-3.5">
+                  <p className="text-sm font-medium text-foreground">{item.title}</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 leading-relaxed">
+                    {item.note}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="section-label mb-3">Outside of Work</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Watching movies, reading newspapers, group discussions, debate, driving, and physical fitness.
+            </p>
+          </div>
+        </Reveal>
       </div>
     </div>
   </section>

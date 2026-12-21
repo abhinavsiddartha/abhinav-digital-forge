@@ -1,32 +1,26 @@
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import SkillsSection from "@/components/SkillsSection";
-import EducationSection from "@/components/EducationSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import SkillsSection from "@/components/SkillsSection";
 import CertificationsSection from "@/components/CertificationsSection";
-import AchievementsSection from "@/components/AchievementsSection";
-import HobbiesSection from "@/components/HobbiesSection";
+import EducationSection from "@/components/EducationSection";
 import GoalsSection from "@/components/GoalsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 const Index = () => (
-  <div className="min-h-screen bg-background relative">
+  <div className="min-h-screen bg-background text-foreground">
     <ScrollProgress />
     <Navbar />
     <main>
       <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <EducationSection />
       <ExperienceSection />
       <ProjectsSection />
+      <SkillsSection />
       <CertificationsSection />
-      <AchievementsSection />
-      <HobbiesSection />
+      <EducationSection />
       <GoalsSection />
       <ContactSection />
     </main>

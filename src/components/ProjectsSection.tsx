@@ -1,181 +1,161 @@
 import { useState } from "react";
-import { ExternalLink, FolderGit2, Sparkles, Calendar } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 
-type ProjectCategory = "All" | "AI & Full-Stack" | "Mobile" | "Data & ML";
+type ProjectFilter = "All" | "AI & Full-Stack" | "Mobile" | "Data & ML";
 
 interface Project {
   title: string;
-  subtitle?: string;
+  tagline: string;
   date?: string;
   desc: string;
-  tags: string[];
-  category: Exclude<ProjectCategory, "All">;
+  stack: string;
+  category: Exclude<ProjectFilter, "All">;
   link?: string;
-  featured?: boolean;
 }
 
 const projects: Project[] = [
   {
     title: "OpsIntel",
-    subtitle: "AI-Powered Operations Intelligence Platform",
+    tagline: "AI-Powered Operations Intelligence Platform",
     date: "Oct 2026",
-    desc: "Developed a full-stack operations intelligence platform featuring an interactive dashboard for analyzing business performance and operational data. Built RESTful APIs using FastAPI and implemented a hybrid intelligence engine to deliver data-driven insights, identify anomalies, and support context-aware business queries.",
-    tags: ["Next.js", "React", "FastAPI", "Python", "SQLite"],
+    desc: "Full-stack operations dashboard for business performance analysis. Built FastAPI REST endpoints and a hybrid intelligence engine for anomaly detection, data-driven insights, and context-aware business queries.",
+    stack: "Next.js · React · FastAPI · Python · SQLite",
     category: "AI & Full-Stack",
     link: "https://ops-intel-chi.vercel.app/",
-    featured: true,
   },
   {
     title: "FinAI",
-    subtitle: "AI Personal Finance Dashboard",
+    tagline: "AI Personal Finance Dashboard",
     date: "Mar 2026",
-    desc: "Developed a full-stack financial analytics platform with secure authentication, transaction tracking, interactive dashboards, and AI-powered financial assistance. Integrated large language models through Groq AI to analyze spending data and generate personalized budgeting recommendations and actionable financial insights.",
-    tags: ["React.js", "FastAPI", "PostgreSQL", "Groq AI"],
+    desc: "Financial analytics platform with secure authentication, transaction tracking, and interactive dashboards. Integrated Groq LLMs to analyze spending habits and generate tailored budgeting recommendations.",
+    stack: "React.js · FastAPI · PostgreSQL · Groq AI",
     category: "AI & Full-Stack",
-    featured: true,
   },
   {
     title: "NutriVision AI",
-    subtitle: "AI Nutrition & Health Platform (Enhanced as NutriVikas)",
+    tagline: "AI Nutrition Platform (Enhanced as NutriVikas)",
     date: "Sep 2025",
-    desc: "Developed an AI-driven nutrition platform integrating food analysis, nutrition calculations, personalized recommendations, nutrition tracking, fitness management, and conversational AI. Further evolved into NutriVikas in collaboration with ICMR–NIN.",
-    tags: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "Supabase"],
+    desc: "Nutrition tracking and conversational AI platform combining food analysis, calorie/macro calculations, and personalized diet workflows. Evolved into NutriVikas during the ICMR–NIN internship.",
+    stack: "React.js · Tailwind CSS · Node.js · Express.js · Supabase",
     category: "AI & Full-Stack",
     link: "https://nutri-vision-beryl.vercel.app",
   },
   {
     title: "AttendEase",
-    subtitle: "AI-Powered Attendance System",
+    tagline: "Facial Recognition Attendance System",
     date: "May 2025",
-    desc: "Developed an AI-powered attendance system using facial recognition for real-time student detection and automated attendance tracking. Built a live administration dashboard with attendance indicators and exportable reports to reduce manual attendance management.",
-    tags: ["React.js", "Flask", "Python", "SQLite", "OpenCV", "Facial Recognition"],
+    desc: "Automated attendance system using real-time face detection and recognition, paired with a live admin dashboard, attendance indicators, and exportable reports.",
+    stack: "React.js · Flask · Python · SQLite · OpenCV",
     category: "Data & ML",
   },
   {
     title: "ReServe",
-    subtitle: "NGO & Food Redistribution App",
-    desc: "Developed a mobile application connecting NGOs with food shelters to streamline food redistribution and improve coordination. Integrated Firebase for backend/database management and Google Maps for location-based coordination. Represented at university under the UNO Global Change initiative.",
-    tags: ["Flutter", "Firebase", "Google Maps"],
+    tagline: "NGO & Food Redistribution App",
+    desc: "Mobile app connecting NGOs with food shelters using Firebase and Google Maps for location-based coordination. Represented at the university under the UNO Global Change initiative.",
+    stack: "Flutter · Firebase · Google Maps",
     category: "Mobile",
   },
   {
     title: "DNA/RNA Sequencer",
-    subtitle: "Bioinformatics Analysis Platform",
-    desc: "Bioinformatics application for analysing DNA and RNA sequences to identify genetic patterns using machine learning and data analysis techniques.",
-    tags: ["Python", "Machine Learning", "Data Analysis", "Bioinformatics"],
+    tagline: "Bioinformatics Sequence Analyzer",
+    desc: "Bioinformatics application analyzing DNA and RNA sequences to surface genetic patterns using machine learning and data analysis workflows.",
+    stack: "Python · Machine Learning · Data Analysis · Bioinformatics",
     category: "Data & ML",
   },
 ];
 
-const categories: ProjectCategory[] = ["All", "AI & Full-Stack", "Mobile", "Data & ML"];
+const filters: ProjectFilter[] = ["All", "AI & Full-Stack", "Mobile", "Data & ML"];
 
 const ProjectsSection = () => {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+  const [active, setActive] = useState<ProjectFilter>("All");
 
-  const filtered =
-    activeCategory === "All"
-      ? projects
-      : projects.filter((p) => p.category === activeCategory);
+  const visible =
+    active === "All" ? projects : projects.filter((p) => p.category === active);
 
   return (
-    <section id="projects" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <Reveal className="text-center mb-10">
-          <span className="section-badge">
-            <FolderGit2 className="w-3.5 h-3.5" /> Selected Work
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-gradient mb-3">Projects</h2>
-          <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto">
-            Full-stack platforms, AI intelligence engines, mobile apps, and ML tools built to solve real problems.
-          </p>
-        </Reveal>
+    <section id="projects" className="section-rule py-20 md:py-24">
+      <div className="container-editorial">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-[-0.025em] text-foreground">
+              Projects
+            </h2>
+            <p className="text-sm text-muted-foreground mt-1">
+              Selected engineering work across full-stack systems, applied AI, and mobile.
+            </p>
+          </div>
 
-        {/* Filter Pills */}
-        <Reveal delay={60} className="flex flex-wrap justify-center gap-2 mb-10">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all border ${
-                activeCategory === cat
-                  ? "bg-gradient-to-r from-primary to-accent text-primary-foreground border-transparent shadow-md shadow-primary/25"
-                  : "bg-card/70 text-muted-foreground border-border hover:text-foreground hover:border-accent/40"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </Reveal>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {filtered.map((p, idx) => (
-            <Reveal key={p.title} delay={idx * 70}>
-              <div
-                className={`section-card hover-glow h-full flex flex-col group ${
-                  p.featured ? "border-accent/35" : ""
+          <div className="flex flex-wrap items-center gap-5 border-b border-border/60 sm:border-none pb-2 sm:pb-0">
+            {filters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setActive(filter)}
+                className={`text-[13px] pb-1 transition-colors border-b ${
+                  active === filter
+                    ? "text-foreground border-foreground font-medium"
+                    : "text-muted-foreground border-transparent hover:text-foreground"
                 }`}
               >
-                <div className="flex items-start justify-between gap-3 mb-2">
+                {filter}
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="grid md:grid-cols-2 border-t border-l border-border/70">
+          {visible.map((p, idx) => (
+            <Reveal key={p.title} delay={idx * 40} className="border-r border-b border-border/70">
+              <article className="group h-full p-6 sm:p-7 flex flex-col hover:bg-card/60 transition-colors duration-200">
+                <div className="flex items-start justify-between gap-4 mb-2">
                   <div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-bold text-foreground text-xl group-hover:text-accent transition-colors">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-mono text-[11px] text-muted-foreground/70">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="text-lg font-medium tracking-tight text-foreground">
                         {p.title}
                       </h3>
-                      {p.featured && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent/15 text-accent border border-accent/30">
-                          <Sparkles className="w-2.5 h-2.5" /> Featured
-                        </span>
-                      )}
                     </div>
-                    {p.subtitle && (
-                      <p className="text-xs sm:text-sm text-primary/90 font-medium mt-0.5">
-                        {p.subtitle}
-                      </p>
-                    )}
+                    <p className="text-xs text-muted-foreground mt-0.5 pl-6">
+                      {p.tagline}
+                    </p>
                   </div>
-
-                  {p.date && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground shrink-0 pt-1">
-                      <Calendar className="w-3 h-3" /> {p.date}
-                    </span>
-                  )}
-                </div>
-
-                <p className="text-muted-foreground text-sm leading-relaxed my-4 flex-1">
-                  {p.desc}
-                </p>
-
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {p.tags.map((t) => (
-                    <span key={t} className="skill-tag text-xs py-1 px-2.5">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="pt-3 border-t border-border/60 flex items-center justify-between gap-3">
-                  <span className="text-[11px] font-mono text-muted-foreground">
-                    {p.category}
-                  </span>
 
                   {p.link ? (
                     <a
                       href={p.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-lg text-xs sm:text-sm font-medium hover:opacity-90 transition shadow-sm"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground shrink-0 pt-0.5 transition-colors"
                     >
-                      Live Demo <ExternalLink className="w-3.5 h-3.5" />
+                      Live <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   ) : (
-                    <span className="text-xs text-muted-foreground/70 font-mono">
-                      Source / Demo on Request
+                    p.date && (
+                      <span className="font-mono text-[11px] text-muted-foreground/75 shrink-0 pt-1">
+                        {p.date}
+                      </span>
+                    )
+                  )}
+                </div>
+
+                <p className="text-sm text-muted-foreground leading-relaxed mt-3 mb-5 pl-6 flex-1">
+                  {p.desc}
+                </p>
+
+                <div className="pl-6 flex items-center justify-between gap-2 pt-3 border-t border-border/50">
+                  <p className="font-mono text-[11px] text-muted-foreground/85 leading-relaxed">
+                    {p.stack}
+                  </p>
+                  {p.link && p.date && (
+                    <span className="font-mono text-[11px] text-muted-foreground/60 shrink-0">
+                      {p.date}
                     </span>
                   )}
                 </div>
-              </div>
+              </article>
             </Reveal>
           ))}
         </div>
