@@ -8,7 +8,7 @@ const HeroSection = () => {
         <div className="grid md:grid-cols-[1fr_240px] gap-10 md:gap-14 items-start">
           <div>
             <p className="font-mono text-xs text-muted-foreground mb-5 flex items-center gap-2">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
               Open to work · SDE, Full-Stack &amp; AI roles
             </p>
 

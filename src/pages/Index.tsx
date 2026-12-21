@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
+import MoleculeBackground from "@/components/MoleculeBackground";
 import HeroSection from "@/components/HeroSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import ProjectsSection from "@/components/ProjectsSection";
@@ -11,10 +12,11 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 const Index = () => (
-  <div className="min-h-screen bg-background text-foreground">
+  <div className="min-h-screen bg-background text-foreground relative">
+    <MoleculeBackground />
     <ScrollProgress />
     <Navbar />
-    <main>
+    <main className="relative z-10">
       <HeroSection />
       <ExperienceSection />
       <ProjectsSection />
@@ -24,7 +26,9 @@ const Index = () => (
       <GoalsSection />
       <ContactSection />
     </main>
-    <Footer />
+    <div className="relative z-10">
+      <Footer />
+    </div>
   </div>
 );
 

@@ -156,7 +156,7 @@ const ContactSection = () => {
                 >
                   {copiedEmail ? (
                     <>
-                      Copied <Check className="w-3 h-3 text-emerald-400" />
+                      Copied <Check className="w-3 h-3 text-emerald-500" />
                     </>
                   ) : (
                     <>

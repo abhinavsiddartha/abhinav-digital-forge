@@ -191,7 +191,7 @@ const CertificationsSection = () => {
                     >
                       <span>· ID {cert.credentialId.slice(0, 10)}{cert.credentialId.length > 10 ? "…" : ""}</span>
                       {copiedId === cert.credentialId ? (
-                        <Check className="w-3 h-3 text-emerald-400" />
+                        <Check className="w-3 h-3 text-emerald-500" />
                       ) : (
                         <Copy className="w-2.5 h-2.5" />
                       )}
