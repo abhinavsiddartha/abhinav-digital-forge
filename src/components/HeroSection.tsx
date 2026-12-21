@@ -12,7 +12,7 @@ const HeroSection = () => {
               <span>Open to work · SDE, Full-Stack &amp; AI roles</span>
             </p>
 
-            <h1 className="text-[2.1rem] sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-foreground mb-4 break-words">
+            <h1 className="text-[1.85rem] min-[380px]:text-[2.1rem] sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-foreground mb-4 break-words">
               Chamarty Abhinav
               <br />
               Siddartha

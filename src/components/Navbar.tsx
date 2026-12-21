@@ -63,7 +63,7 @@ const Navbar = () => {
           Abhinav Siddartha<span className="text-muted-foreground">.</span>
         </a>
 
-        <nav className="hidden md:flex items-center md:gap-5 lg:gap-7" aria-label="Primary">
+        <nav className="hidden md:flex items-center md:gap-4 lg:gap-7" aria-label="Primary">
           {navItems.map((item) => (
             <a
               key={item.id}
